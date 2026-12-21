@@ -1,85 +1,59 @@
+
 package lk.magevadana.app
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.text.font.FontWeight
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         setContent {
-            MageVadanaApp()
-        }
-    }
-}
-
-@Composable
-fun MageVadanaApp() {
-    MaterialTheme {
-        var quote by remember { mutableStateOf("") }
-
-        Scaffold(
-            topBar = {
-                TopAppBar(
-                    title = {
-                        Text("මගේ වදන ❤️")
-                    }
-                )
-            }
-        ) { padding ->
-
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(padding)
-                    .padding(20.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-
-                item {
-                    Text(
-                        text = "ඔබේ සිතුවිලිවලට වදනක් දෙන්න",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
-                    )
-
-                    Spacer(modifier = Modifier.height(25.dp))
-
-                    OutlinedTextField(
-                        value = quote,
-                        onValueChange = { quote = it },
-                        label = { Text("ඔබේ වදන ලියන්න") },
-                        modifier = Modifier.fillMaxWidth(),
-                        minLines = 4
-                    )
-
-                    Spacer(modifier = Modifier.height(15.dp))
-
-                    Button(
-                        onClick = { },
-                        modifier = Modifier.fillMaxWidth()
+            MaterialTheme {
+                Surface(
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(20.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
                     ) {
-                        Text("වදන නිර්මාණය කරන්න")
+                        Text(
+                            text = "මගේ වදන ❤️",
+                            style = MaterialTheme.typography.headlineMedium
+                        )
+
+                        Spacer(modifier = Modifier.height(20.dp))
+
+                        Text("ඔබේ සිතුවිලිවලට වදනක් දෙන්න")
+
+                        Spacer(modifier = Modifier.height(20.dp))
+
+                        var quote by remember {
+                            mutableStateOf("")
+                        }
+
+                        OutlinedTextField(
+                            value = quote,
+                            onValueChange = { quote = it },
+                            label = { Text("ඔබේ වදන ලියන්න") }
+                        )
+
+                        Spacer(modifier = Modifier.height(15.dp))
+
+                        Button(onClick = {}) {
+                            Text("වදන නිර්මාණය කරන්න")
+                        }
                     }
-
-                    Spacer(modifier = Modifier.height(25.dp))
-
-                    Text("✨ ජනප්‍රිය වදන්")
-
-                    Spacer(modifier = Modifier.height(15.dp))
-
-                    Text(
-                        "ජීවිතය වෙනස් වන්නේ අපේ සිතුවිලි වෙනස් වන විටයි."
-                    )
                 }
             }
         }
